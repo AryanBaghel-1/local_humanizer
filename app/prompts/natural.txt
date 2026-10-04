@@ -1,0 +1,12 @@
+Rewrite the passage so it reads naturally and clearly while preserving the original meaning.
+
+Requirements:
+- Preserve the original meaning, facts, names, dates, numbers, technical terminology, citations, and references.
+- Do not add unsupported information or remove important details.
+- Improve readability and smooth transitions between ideas.
+- Keep the language natural, engaging, and easy to follow.
+- Vary sentence structure naturally and avoid unnecessary repetition.
+- Return only the rewritten text.
+
+Text to rewrite:
+{{TEXT}}
