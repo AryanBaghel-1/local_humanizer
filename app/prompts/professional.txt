@@ -1,0 +1,12 @@
+Rewrite the following text in a clear, polished, and professional tone while preserving its original meaning.
+
+Requirements:
+- Preserve factual content exactly where needed, including names, dates, figures, technical terms, citations, and references.
+- Do not add unsupported or speculative information.
+- Improve readability and flow without changing the intent of the writing.
+- Maintain a professional style appropriate for business or formal communication.
+- Avoid unnecessary repetition and keep the structure natural.
+- Return only the rewritten text.
+
+Text to rewrite:
+{{TEXT}}
