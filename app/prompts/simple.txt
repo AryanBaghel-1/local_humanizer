@@ -1,0 +1,12 @@
+Rewrite the following passage in a simple, clear, and easy-to-read style while keeping the original meaning intact.
+
+Requirements:
+- Preserve factual information, including names, dates, numbers, technical terminology, citations, and references.
+- Do not add unsupported details or remove important facts.
+- Improve readability and clarity for general readers.
+- Keep the language straightforward, natural, and concise.
+- Vary sentence structure naturally and avoid repetition.
+- Return only the rewritten text.
+
+Text to rewrite:
+{{TEXT}}
