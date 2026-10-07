@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Local Humanizer</title>
+        <link rel="stylesheet" href="/static/style.css" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Local rewrite tool</p>
+                    <h1>Local Humanizer</h1>
+                </div>
+            </header>
+
+            <main class="panel-grid">
+                <section class="panel input-panel">
+                    <div class="field-row">
+                        <label for="modelSelect">Ollama model</label>
+                        <select id="modelSelect"></select>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="styleSelect">Writing style</label>
+                        <select id="styleSelect">
+                            <option value="academic">Academic</option>
+                            <option value="natural" selected>Natural</option>
+                            <option value="professional">Professional</option>
+                            <option value="simple">Simple</option>
+                        </select>
+                    </div>
+
+                    <div class="field-row file-row">
+                        <label for="fileInput">Upload .txt or .docx</label>
+                        <input id="fileInput" type="file" accept=".txt,.docx" />
+                    </div>
+
+                    <div class="metrics-row">
+                        <span>Characters: <strong id="charCount">0</strong></span>
+                        <span>Words: <strong id="wordCount">0</strong></span>
+                    </div>
+
+                    <textarea id="inputText" placeholder="Paste or type text here..."></textarea>
+
+                    <div class="button-row">
+                        <button id="humanizeBtn" class="primary">Humanize</button>
+                        <button id="clearBtn" class="secondary">Clear</button>
+                    </div>
+
+                    <div class="progress-block">
+                        <div class="progress-bar"><span id="progressFill"></span></div>
+                        <div id="progressText">Waiting for input</div>
+                    </div>
+
+                    <div id="statusMessage" class="status-banner">Ready</div>
+                </section>
+
+                <section class="panel output-panel">
+                    <div class="output-header">
+                        <h2>Output</h2>
+                        <span>Words: <strong id="outputWordCount">0</strong></span>
+                    </div>
+
+                    <textarea id="outputText" readonly placeholder="Humanized text will appear here..."></textarea>
+
+                    <div class="button-row output-buttons">
+                        <button id="copyBtn">Copy</button>
+                        <button id="downloadTxtBtn">Download .txt</button>
+                        <button id="downloadDocxBtn">Download .docx</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script src="/static/app.js"></script>
+    </body>
+</html>
