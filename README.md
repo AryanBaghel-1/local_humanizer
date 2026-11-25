@@ -18,7 +18,6 @@ A local text rewriting application built with FastAPI and Ollama.
 1. Create and activate a virtual environment:
 
     ```bash
-    cd /home/Aruuu/local-humanizer
     python3 -m venv .venv
     source .venv/bin/activate
     ```
