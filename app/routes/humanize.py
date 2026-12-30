@@ -66,6 +66,7 @@ async def humanize_file(
 
         service = HumanizerService()
         response = service.process_text(text=source_text, model=model, style=style)
+        response["source_text"] = source_text
         return response
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
