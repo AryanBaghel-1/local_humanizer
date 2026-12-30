@@ -9,14 +9,23 @@
     <body>
         <div class="app-shell">
             <header class="topbar">
-                <div>
-                    <p class="eyebrow">Local rewrite tool</p>
-                    <h1>Local Humanizer</h1>
+                <div class="brand-block">
+                    <p class="eyebrow"><span class="brand-mark">✦</span> Private writing studio</p>
+                    <h1>Make your words feel <em>human.</em></h1>
+                    <p class="intro">Refine your draft with a local model. Your text stays on your machine.</p>
                 </div>
+                <div class="local-badge"><span></span> Local &amp; private</div>
             </header>
 
             <main class="panel-grid">
                 <section class="panel input-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="step-label">01 / Draft</span>
+                            <h2>Shape your writing</h2>
+                        </div>
+                        <span class="heading-icon">↗</span>
+                    </div>
                     <div class="field-row">
                         <label for="modelSelect">Ollama model</label>
                         <select id="modelSelect"></select>
@@ -59,7 +68,10 @@
 
                 <section class="panel output-panel">
                     <div class="output-header">
-                        <h2>Output</h2>
+                        <div>
+                            <span class="step-label">02 / Result</span>
+                            <h2>Humanized copy</h2>
+                        </div>
                         <span>Words: <strong id="outputWordCount">0</strong></span>
                     </div>
 

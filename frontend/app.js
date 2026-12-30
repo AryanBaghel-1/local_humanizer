@@ -124,7 +124,8 @@ async function handleFileUpload(event) {
             throw new Error(payload.detail || "The file could not be processed.");
         }
 
-        inputText.value = file.name;
+        inputText.value = payload.source_text || "";
+        updateCounts();
         outputText.value = payload.result || "";
         outputWordCount.textContent = payload.metadata?.output_word_count || 0;
         setProgress(100, "File processed");
