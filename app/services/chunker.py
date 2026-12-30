@@ -27,7 +27,7 @@ def chunk_text(text: str, max_words: int = 700, overlap: int = 50) -> List[str]:
         if overlap > 0 and len(current_words) > overlap:
             carryover = current_words[-overlap:]
         else:
-            carryover = current_words[:]
+            carryover = []
         current_words = []
 
     for paragraph in paragraphs:
