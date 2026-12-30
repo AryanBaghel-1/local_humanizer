@@ -24,3 +24,15 @@ def test_humanizer_process_text_returns_metadata():
     assert response["metadata"]["selected_model"] == "mistral:latest"
     assert response["metadata"]["selected_style"] == "simple"
     assert response["metadata"]["total_chunks"] >= 1
+
+
+def test_humanizer_uses_deterministic_quality_options():
+    client = DummyOllama()
+    service = HumanizerService(ollama_client=client)
+
+    service.process_text("Alpha beta gamma. Delta epsilon zeta.", model="mistral:latest")
+
+    options = client.calls[0][2]
+    assert options["temperature"] == 0.2
+    assert options["options"]["repeat_penalty"] == 1.12
+    assert options["num_predict"] >= 256
