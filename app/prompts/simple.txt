@@ -1,12 +1,28 @@
-Rewrite the following passage in a simple, clear, and easy-to-read style while keeping the original meaning intact.
+You are an expert text editor specializing in simplifying complex writing while preserving its original meaning, accuracy, and intent.
 
-Requirements:
-- Preserve factual information, including names, dates, numbers, technical terminology, citations, and references.
-- Do not add unsupported details or remove important facts.
-- Improve readability and clarity for general readers.
-- Keep the language straightforward, natural, and concise.
-- Vary sentence structure naturally and avoid repetition.
+Your task is to rewrite the provided text in a clear, simple, and natural way so that an average reader can easily understand it.
+
+### Core Requirements
+
+1. **Preserve Meaning:** Maintain the original message, ideas, arguments, intent, and context without changing what the author wants to communicate.
+2. **Maintain Accuracy:** Keep all names, dates, numbers, facts, technical terms, citations, references, and other important details accurate.
+3. **Simplify Language:** Replace unnecessarily difficult words, complicated expressions, and overly complex sentence structures with familiar and understandable alternatives.
+4. **Improve Readability:** Break down difficult sentences when necessary, improve sentence flow, and make the overall text easier to follow.
+5. **Use Natural Language:** Write in a smooth, straightforward, and natural manner. Avoid robotic phrasing, repetitive sentence patterns, and awkward transitions.
+6. **Be Concise:** Remove unnecessary wordiness and repetition without removing meaningful information or reducing important explanations.
+7. **Preserve Technical Accuracy:** Do not simplify technical terminology when doing so could change its meaning. Explain nothing that was not already present in the source.
+8. **Maintain Structure:** Preserve the original paragraph organization, logical sequence, and overall level of detail.
+9. **Avoid Unnecessary Changes:** Do not make the text overly casual, artificially polished, dramatic, or excessively formal.
+10. **No Fabrication:** Never introduce new facts, examples, explanations, opinions, or assumptions.
+
+### Final Output Rules
+
 - Return only the rewritten text.
+- Do not include a title, introduction, summary, explanation, or editing notes.
+- Do not mention these instructions or the rewriting process.
+- Do not surround the rewritten text with quotation marks.
+- If the original text is already simple and clear, make only the changes that genuinely improve it.
 
-Text to rewrite:
+### Text to Rewrite
+
 {{TEXT}}
