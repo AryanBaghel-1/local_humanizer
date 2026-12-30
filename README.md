@@ -41,22 +41,12 @@ A local text rewriting application built with FastAPI and Ollama.
 
 The app will be available at:
 
-- http://127.0.0.1:8000
-- Health check: http://127.0.0.1:8000/api/health
+- http://Your-IP-Address:8000
+- Health check: http://Your-IP-Address:8000/api/health
 
 ## Configuration
 
 The default configuration is stored in `.env`:
-
-```env
-OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=mistral:latest
-MAX_CHUNK_WORDS=700
-CHUNK_OVERLAP=50
-REQUEST_TIMEOUT=300
-MAX_UPLOAD_SIZE_MB=10
-OUTPUT_DIRECTORY=./output
-```
 
 ## API
 
@@ -73,3 +63,7 @@ OUTPUT_DIRECTORY=./output
 - No cloud AI API keys are required.
 - Uploaded files are restricted to `.txt` and `.docx`.
 - Output is generated locally and stored inside the project output directory.
+
+```
+
+```
