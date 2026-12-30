@@ -14,12 +14,28 @@ def _is_valid_text(value: str) -> bool:
     return True
 
 
+def _has_model_commentary(value: str) -> bool:
+    """Catch responses that contain instructions or a wrapper instead of copy."""
+    normalized = re.sub(r"\s+", " ", value.strip().lower())
+    markers = (
+        "here is the rewritten text",
+        "here's the rewritten text",
+        "sure, here",
+        "as an ai",
+        "i cannot rewrite",
+        "i can't rewrite",
+    )
+    return any(normalized.startswith(marker) for marker in markers)
+
+
 def validate_generated_chunk(chunk: str, original_chunk: str) -> Dict[str, Any]:
     issues: List[str] = []
     if not chunk or not chunk.strip():
         issues.append("empty_chunk")
     if not _is_valid_text(chunk):
         issues.append("invalid_text")
+    if _has_model_commentary(chunk):
+        issues.append("model_commentary")
     if count_words(chunk) < 3:
         issues.append("too_short")
     if original_chunk:
@@ -30,7 +46,7 @@ def validate_generated_chunk(chunk: str, original_chunk: str) -> Dict[str, Any]:
     return {"valid": not issues, "issues": issues}
 
 
-def validate_final_output(chunks: List[str], original_text: str) -> Dict[str, Any]:
+def validate_final_output(chunks: List[str], original_text: str, expected_chunks: int | None = None) -> Dict[str, Any]:
     if not chunks:
         return {"valid": False, "missing_chunks": 1, "truncated": True, "issues": ["no_chunks"]}
 
@@ -43,6 +59,10 @@ def validate_final_output(chunks: List[str], original_text: str) -> Dict[str, An
         issues.append("empty_output")
     if not _is_valid_text(merged):
         issues.append("invalid_output")
+    if expected_chunks is not None and len(chunks) != expected_chunks:
+        issues.append("missing_chunks")
+    if _has_model_commentary(merged):
+        issues.append("model_commentary")
     if len(chunks) == 0:
         issues.append("missing_chunks")
     if truncated:
