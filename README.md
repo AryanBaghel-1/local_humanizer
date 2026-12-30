@@ -63,7 +63,3 @@ The default configuration is stored in `.env`:
 - No cloud AI API keys are required.
 - Uploaded files are restricted to `.txt` and `.docx`.
 - Output is generated locally and stored inside the project output directory.
-
-```
-
-```
